@@ -1,41 +1,286 @@
 ﻿@model IEnumerable<HRMSystem.Models.Employee>
 
-<h2 class="mb-4">Dashboard</h2>
-
-<div class="row">
-
-    <div class="col-md-4">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h5>Total Employees</h5>
-                <h3>@Model.Count()</h3>
-            </div>
+<!-- ========== DASHBOARD ========== -->
+     <div class="view active" id="view-dashboard">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px"><!-- Stat cards -->
+       <div class="stat-card">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+         <div class="stat-icon" style="background:#ede9fe">
+          <i data-lucide="users" style="width:20px;height:20px;color:#7c3aed"></i>
+         </div><span class="badge badge-purple">Tổng</span>
         </div>
-    </div>
-
+        <div class="stat-value">
+         248
+        </div>
+        <div class="stat-label">
+         Tổng nhân viên
+        </div>
+        <div class="stat-change up">
+         <i data-lucide="trending-up" style="width:13px;height:13px"></i> +12 tháng này
+        </div>
+       </div>
+       <div class="stat-card">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+         <div class="stat-icon" style="background:#dcfce7">
+          <i data-lucide="user-check" style="width:20px;height:20px;color:#16a34a"></i>
+         </div><span class="badge badge-green">Active</span>
+        </div>
+        <div class="stat-value">
+         231
+        </div>
+        <div class="stat-label">
+         Đang làm việc
+        </div>
+        <div class="stat-change up">
+         <i data-lucide="trending-up" style="width:13px;height:13px"></i> 93.1% tỷ lệ
+        </div>
+       </div>
+       <div class="stat-card">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+         <div class="stat-icon" style="background:#fef9c3">
+          <i data-lucide="calendar-off" style="width:20px;height:20px;color:#ca8a04"></i>
+         </div><span class="badge badge-yellow">Nghỉ phép</span>
+        </div>
+        <div class="stat-value">
+         17
+        </div>
+        <div class="stat-label">
+         Đang nghỉ phép
+        </div>
+        <div class="stat-change down">
+         <i data-lucide="trending-down" style="width:13px;height:13px"></i> -3 so với tuần trước
+        </div>
+       </div>
+       <div class="stat-card">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+         <div class="stat-icon" style="background:#dbeafe">
+          <i data-lucide="user-plus" style="width:16px;height:16px;color:#2563eb"></i>
+         </div><span class="badge badge-blue">Mới</span>
+        </div>
+        <div class="stat-value">
+         3
+        </div>
+        <div class="stat-label">
+         Đơn tuyển dụng
+        </div>
+        <div class="stat-change up">
+         <i data-lucide="trending-up" style="width:13px;height:13px"></i> Đang xử lý
+        </div>
+       </div>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:24px"><!-- Charts -->
+       <div class="panel">
+        <div class="panel-header">
+         <div>
+          <div class="panel-title">
+Biến động nhân sự
 </div>
-
-<hr />
-
-<h4>Employee List</h4>
-
-<table class="table table-bordered table-hover">
-    <thead class="table-dark">
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.EmployeeId</td>
-                <td>@item.Name</td>
-                <td>@item.Email</td>
-            </tr>
-        }
-    </tbody>
-</table>
+          <div class="panel-subtitle">
+           6 tháng gần nhất
+          </div>
+         </div>
+         <div class="tab-bar"><button class="tab-btn active" onclick="switchChartPeriod(this,'6m')">6T</button> <button class="tab-btn" onclick="switchChartPeriod(this,'1y')">1N</button>
+         </div>
+        </div>
+        <div class="panel-body" style="padding:20px">
+         <div class="chart-wrap">
+          <canvas id="staffChart"></canvas>
+         </div>
+        </div>
+       </div>
+       <div class="panel">
+        <div class="panel-header">
+         <div>
+          <div class="panel-title">
+           Phòng ban
+          </div>
+          <div class="panel-subtitle">
+           Phân bổ nhân sự
+          </div>
+         </div>
+        </div>
+        <div class="panel-body" style="padding:20px">
+         <div class="chart-wrap">
+          <canvas id="deptChart"></canvas>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><!-- Recent employees -->
+       <div class="panel">
+        <div class="panel-header">
+         <div class="panel-title">
+          Nhân viên mới nhất
+         </div><button class="btn btn-ghost btn-sm" onclick="showView('employees')">Xem tất cả</button>
+        </div>
+        <div class="panel-body">
+         <table class="data-table">
+          <thead>
+           <tr>
+            <th>Nhân viên</th>
+            <th>Phòng ban</th>
+            <th>Trạng thái</th>
+           </tr>
+          </thead>
+          <tbody>
+           <tr>
+            <td>
+             <div style="display:flex;align-items:center;gap:10px">
+              <div class="avatar-circle" style="background:#6366f1">
+               NT
+              </div>
+              <div>
+               <div style="font-weight:600;font-size:13px">
+                Nguyễn Thành
+               </div>
+               <div style="font-size:11px;color:#94a3b8">
+                Dev Lead
+               </div>
+              </div>
+             </div></td>
+            <td><span class="badge badge-purple">IT</span></td>
+            <td><span class="badge badge-green">Active</span></td>
+           </tr>
+           <tr>
+            <td>
+             <div style="display:flex;align-items:center;gap:10px">
+              <div class="avatar-circle" style="background:#10b981">
+               TH
+              </div>
+              <div>
+               <div style="font-weight:600;font-size:13px">
+                Trần Hương
+               </div>
+               <div style="font-size:11px;color:#94a3b8">
+                Designer
+               </div>
+              </div>
+             </div></td>
+            <td><span class="badge badge-blue">Marketing</span></td>
+            <td><span class="badge badge-green">Active</span></td>
+           </tr>
+           <tr>
+            <td>
+             <div style="display:flex;align-items:center;gap:10px">
+<div class="avatar-circle" style="background:#f59e0b">
+               LM
+              </div>
+              <div>
+               <div style="font-weight:600;font-size:13px">
+                Lê Minh
+               </div>
+               <div style="font-size:11px;color:#94a3b8">
+                Accountant
+               </div>
+              </div>
+             </div></td>
+            <td><span class="badge badge-yellow">Tài chính</span></td>
+            <td><span class="badge badge-yellow">Nghỉ phép</span></td>
+           </tr>
+           <tr>
+            <td>
+             <div style="display:flex;align-items:center;gap:10px">
+              <div class="avatar-circle" style="background:#ef4444">
+               PL
+              </div>
+              <div>
+               <div style="font-weight:600;font-size:13px">
+                Phạm Lan
+               </div>
+               <div style="font-size:11px;color:#94a3b8">
+                Sales Mgr
+               </div>
+              </div>
+             </div></td>
+            <td><span class="badge badge-red">Kinh doanh</span></td>
+            <td><span class="badge badge-green">Active</span></td>
+           </tr>
+          </tbody>
+         </table>
+        </div>
+       </div><!-- Upcoming events -->
+       <div class="panel">
+        <div class="panel-header">
+         <div class="panel-title">
+          Sự kiện sắp tới
+         </div><span class="badge badge-blue">Tháng 7/2025</span>
+        </div>
+        <div class="panel-body" style="padding:16px">
+         <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;gap:14px;align-items:flex-start;padding:12px;background:#f8fafc;border-radius:10px;border-left:3px solid #6366f1">
+           <div style="text-align:center;min-width:36px">
+            <div style="font-size:18px;font-weight:700;color:#6366f1">
+             15
+            </div>
+            <div style="font-size:10px;color:#94a3b8">
+             T7
+            </div>
+           </div>
+           <div>
+            <div style="font-size:13.5px;font-weight:600;color:#0f172a">
+             Họp tổng kết Q2
+            </div>
+            <div style="font-size:12px;color:#64748b">
+             09:00 - Phòng họp A
+            </div>
+           </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;padding:12px;background:#f8fafc;border-radius:10px;border-left:3px solid #10b981">
+           <div style="text-align:center;min-width:36px">
+            <div style="font-size:18px;font-weight:700;color:#10b981">
+             20
+            </div>
+            <div style="font-size:10px;color:#94a3b8">
+             T7
+            </div>
+           </div>
+           <div>
+            <div style="font-size:13.5px;font-weight:600;color:#0f172a">
+             Đánh giá hiệu suất
+            </div>
+            <div style="font-size:12px;color:#64748b">
+             14:00 - Online
+            </div>
+</div>
+</div>
+          <div style="display:flex;gap:14px;align-items:flex-start;padding:12px;background:#f8fafc;border-radius:10px;border-left:3px solid #f59e0b">
+           <div style="text-align:center;min-width:36px">
+            <div style="font-size:18px;font-weight:700;color:#f59e0b">
+             28
+            </div>
+            <div style="font-size:10px;color:#94a3b8">
+             T7
+            </div>
+           </div>
+           <div>
+            <div style="font-size:13.5px;font-weight:600;color:#0f172a">
+             Phỏng vấn tuyển dụng
+            </div>
+            <div style="font-size:12px;color:#64748b">
+             10:00 - 12:00 · 3 ứng viên
+            </div>
+           </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;padding:12px;background:#f8fafc;border-radius:10px;border-left:3px solid #ef4444">
+           <div style="text-align:center;min-width:36px">
+            <div style="font-size:18px;font-weight:700;color:#ef4444">
+             31
+            </div>
+            <div style="font-size:10px;color:#94a3b8">
+             T7
+            </div>
+           </div>
+           <div>
+            <div style="font-size:13.5px;font-weight:600;color:#0f172a">
+             Hạn nộp bảng lương
+            </div>
+            <div style="font-size:12px;color:#64748b">
+             Kế toán · Tháng 7/2025
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>

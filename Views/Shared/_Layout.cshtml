@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - QLNS_DB</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/QLNS_DB.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+
+        <!-- Sidebar -->
+        <div class="bg-dark border-end" id="sidebar-wrapper">
+            <div class="sidebar-heading text-white text-center py-3">
+                HRM System
+            </div>
+
+            <div class="list-group list-group-flush">
+
+                <a asp-controller="Home" asp-action="Index"
+                       class="list-group-item list-group-item-action bg-dark text-white">
+                    Dashboard
+                </a>
+
+                <a asp-controller="Employee" asp-action="Index"
+                       class="list-group-item list-group-item-action bg-dark text-white">
+                    Employees
+                </a>
+
+                <a asp-controller="Department" asp-action="Index"
+                       class="list-group-item list-group-item-action bg-dark text-white">
+                    Departments
+                </a>
+
+                <a asp-controller="Attendance" asp-action="Index"
+                       class="list-group-item list-group-item-action bg-dark text-white">
+                    Attendance
+                </a>
+
+                <a asp-controller="Salary" asp-action="Index"
+                       class="list-group-item list-group-item-action bg-dark text-white">
+                    Salary
+                </a>
+
+                <a asp-controller="Account" asp-action="Logout"
+                       class="list-group-item list-group-item-action bg-dark text-danger">
+                    Logout
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Page content -->
+        <div id="page-content-wrapper" class="w-100">
+
+            <!-- Top bar -->
+            <nav class="navbar navbar-light bg-white border-bottom px-3">
+                <span class="navbar-brand mb-0 h5">Dashboard</span>
+            </nav>
+
+            <div class="container-fluid mt-4">
+                @RenderBody()
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - QLNS_DB - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
